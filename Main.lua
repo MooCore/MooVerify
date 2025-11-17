@@ -13,12 +13,6 @@ local VALIDATE_URL = BASE_DOMAIN .. "/api/validate"
 local CHECK_USER_URL = BASE_DOMAIN .. "/api/check_user"
 local REMOTE_SCRIPT_URL = "https://raw.githubusercontent.com/MooCore/BeNpcOrDie/refs/heads/main/Main.lua"
 
-local TARGET_GAME_ID = 11276071411
-
-if game.PlaceId ~= TARGET_GAME_ID then
-    return
-end
-
 local GUI_W = 350
 local GUI_H = 250
 
@@ -207,23 +201,6 @@ UserInputService.InputChanged:Connect(function(input)
 	end
 end)
 
-local function animateButton(button)
-	local originalSize = button.Size
-	local tweenInfo = TweenInfo.new(0.1, Enum.EasingStyle.Quad, Enum.EasingDirection.Out)
-	
-	local tween = TweenService:Create(button, tweenInfo, {
-		Size = UDim2.new(originalSize.X.Scale * 0.98, originalSize.X.Offset * 0.98, originalSize.Y.Scale * 0.95, originalSize.Y.Offset * 0.95)
-	})
-	tween:Play()
-	
-	task.wait(0.1)
-	
-	local tween2 = TweenService:Create(button, tweenInfo, {
-		Size = originalSize
-	})
-	tween2:Play()
-end
-
 local function setStatus(text, color)
 	statusLabel.Text = text
 	if color then
@@ -275,9 +252,16 @@ local function destroyGui()
 	end
 end
 
-local function checkUserVerified()
+local function checkHttpEnabled()
 	if not HttpService.HttpEnabled then
-		setStatus("HttpService disabled. Enable it in Game Settings.", Color3.fromRGB(239, 68, 68))
+		setStatus("❌ HttpService disabled. Tell game owner to enable it in Game Settings > Security.", Color3.fromRGB(239, 68, 68))
+		return false
+	end
+	return true
+end
+
+local function checkUserVerified()
+	if not checkHttpEnabled() then
 		return false
 	end
 	
@@ -288,7 +272,7 @@ local function checkUserVerified()
 	end)
 	
 	if not success then
-		setStatus("Network error", Color3.fromRGB(239, 68, 68))
+		setStatus("Network error - check HttpService", Color3.fromRGB(239, 68, 68))
 		return false
 	end
 	
@@ -359,8 +343,7 @@ validateBtn.MouseButton1Click:Connect(function()
 	end
 	
 	task.spawn(function()
-		if not HttpService.HttpEnabled then
-			setStatus("HttpService disabled", Color3.fromRGB(239, 68, 68))
+		if not checkHttpEnabled() then
 			return
 		end
 		
@@ -374,7 +357,7 @@ validateBtn.MouseButton1Click:Connect(function()
 		end)
 		
 		if not success then
-			setStatus("Network error", Color3.fromRGB(239, 68, 68))
+			setStatus("Network error - HttpService issue", Color3.fromRGB(239, 68, 68))
 			return
 		end
 		
@@ -426,6 +409,11 @@ UserInputService.InputBegan:Connect(function(input, processed)
 	end
 end)
 
-setStatus("Press F9 to toggle. Get keys from website.", Color3.fromRGB(203, 213, 225))
+-- Initial check for HttpService
+if not HttpService.HttpEnabled then
+	setStatus("❌ HttpService disabled. Tell game owner to enable it.", Color3.fromRGB(239, 68, 68))
+else
+	setStatus("Press F9 to toggle. Get keys from website.", Color3.fromRGB(203, 213, 225))
+end
 
 print("MooVerify GUI loaded! Press F9 to open/close.")
