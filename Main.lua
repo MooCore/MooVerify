@@ -13,8 +13,14 @@ local VALIDATE_URL = BASE_DOMAIN .. "/api/validate"
 local CHECK_USER_URL = BASE_DOMAIN .. "/api/check_user"
 local REMOTE_SCRIPT_URL = "https://raw.githubusercontent.com/MooCore/BeNpcOrDie/refs/heads/main/Main.lua"
 
-local GUI_W = 400
-local GUI_H = 320
+local TARGET_GAME_ID = 11276071411
+
+if game.PlaceId ~= TARGET_GAME_ID then
+    return
+end
+
+local GUI_W = 350
+local GUI_H = 250
 
 local screenGui = Instance.new("ScreenGui")
 screenGui.Name = "MooVerifyKeyGui"
@@ -23,7 +29,7 @@ screenGui.Parent = playerGui
 
 local mainContainer = Instance.new("Frame")
 mainContainer.Size = UDim2.new(0, GUI_W, 0, GUI_H)
-mainContainer.Position = UDim2.new(0.5, -GUI_W/2, 0.5, -GUI_H/2)
+mainContainer.Position = UDim2.new(0.5, 0, 0.5, 0)
 mainContainer.AnchorPoint = Vector2.new(0.5, 0.5)
 mainContainer.BackgroundColor3 = Color3.fromRGB(26, 34, 56)
 mainContainer.BorderSizePixel = 0
@@ -40,7 +46,7 @@ containerStroke.Thickness = 2
 containerStroke.Parent = mainContainer
 
 local header = Instance.new("Frame")
-header.Size = UDim2.new(1, 0, 0, 50)
+header.Size = UDim2.new(1, 0, 0, 40)
 header.Position = UDim2.new(0, 0, 0, 0)
 header.BackgroundColor3 = Color3.fromRGB(26, 34, 56)
 header.BorderSizePixel = 0
@@ -57,7 +63,7 @@ local title = Instance.new("TextLabel")
 title.Size = UDim2.new(1, -60, 1, 0)
 title.Position = UDim2.new(0, 15, 0, 0)
 title.BackgroundTransparency = 1
-title.Text = "MooVerify — Authentication"
+title.Text = "MooVerify"
 title.Font = Enum.Font.GothamBold
 title.TextSize = 16
 title.TextColor3 = Color3.fromRGB(241, 245, 249)
@@ -76,52 +82,52 @@ closeBtn.TextColor3 = Color3.fromRGB(148, 163, 184)
 closeBtn.Parent = header
 
 local content = Instance.new("Frame")
-content.Size = UDim2.new(1, -30, 1, -70)
-content.Position = UDim2.new(0, 15, 0, 55)
+content.Size = UDim2.new(1, -30, 1, -50)
+content.Position = UDim2.new(0, 15, 0, 45)
 content.BackgroundTransparency = 1
 content.Parent = mainContainer
 
 local statusLabel = Instance.new("TextLabel")
-statusLabel.Size = UDim2.new(1, 0, 0, 35)
+statusLabel.Size = UDim2.new(1, 0, 0, 30)
 statusLabel.Position = UDim2.new(0, 0, 0, 0)
 statusLabel.BackgroundTransparency = 1
 statusLabel.Text = "Checking user status..."
 statusLabel.Font = Enum.Font.Gotham
-statusLabel.TextSize = 13
+statusLabel.TextSize = 12
 statusLabel.TextColor3 = Color3.fromRGB(203, 213, 225)
 statusLabel.TextWrapped = true
 statusLabel.TextXAlignment = Enum.TextXAlignment.Left
 statusLabel.Parent = content
 
 local usernameLabel = Instance.new("TextLabel")
-usernameLabel.Size = UDim2.new(1, 0, 0, 20)
-usernameLabel.Position = UDim2.new(0, 0, 0, 40)
+usernameLabel.Size = UDim2.new(1, 0, 0, 18)
+usernameLabel.Position = UDim2.new(0, 0, 0, 35)
 usernameLabel.BackgroundTransparency = 1
 usernameLabel.Text = "User: " .. player.Name
 usernameLabel.Font = Enum.Font.GothamSemibold
-usernameLabel.TextSize = 14
+usernameLabel.TextSize = 13
 usernameLabel.TextColor3 = Color3.fromRGB(241, 245, 249)
 usernameLabel.TextXAlignment = Enum.TextXAlignment.Left
 usernameLabel.Parent = content
 
 local keyLabel = Instance.new("TextLabel")
-keyLabel.Size = UDim2.new(1, 0, 0, 20)
-keyLabel.Position = UDim2.new(0, 0, 0, 70)
+keyLabel.Size = UDim2.new(1, 0, 0, 18)
+keyLabel.Position = UDim2.new(0, 0, 0, 60)
 keyLabel.BackgroundTransparency = 1
 keyLabel.Text = "Enter your key:"
 keyLabel.Font = Enum.Font.Gotham
-keyLabel.TextSize = 13
+keyLabel.TextSize = 12
 keyLabel.TextColor3 = Color3.fromRGB(203, 213, 225)
 keyLabel.TextXAlignment = Enum.TextXAlignment.Left
 keyLabel.Parent = content
 
 local keyBox = Instance.new("TextBox")
-keyBox.Size = UDim2.new(1, 0, 0, 40)
-keyBox.Position = UDim2.new(0, 0, 0, 95)
-keyBox.PlaceholderText = "Paste your key from MooVerify website"
+keyBox.Size = UDim2.new(1, 0, 0, 35)
+keyBox.Position = UDim2.new(0, 0, 0, 80)
+keyBox.PlaceholderText = "Paste key from website"
 keyBox.ClearTextOnFocus = false
 keyBox.Font = Enum.Font.Gotham
-keyBox.TextSize = 13
+keyBox.TextSize = 12
 keyBox.TextColor3 = Color3.fromRGB(241, 245, 249)
 keyBox.PlaceholderColor3 = Color3.fromRGB(100, 116, 139)
 keyBox.BackgroundColor3 = Color3.fromRGB(30, 41, 59)
@@ -137,11 +143,11 @@ keyBoxStroke.Thickness = 1
 keyBoxStroke.Parent = keyBox
 
 local validateBtn = Instance.new("TextButton")
-validateBtn.Size = UDim2.new(1, 0, 0, 40)
-validateBtn.Position = UDim2.new(0, 0, 0, 150)
+validateBtn.Size = UDim2.new(1, 0, 0, 35)
+validateBtn.Position = UDim2.new(0, 0, 0, 125)
 validateBtn.Text = "Validate & Load Script"
 validateBtn.Font = Enum.Font.GothamBold
-validateBtn.TextSize = 14
+validateBtn.TextSize = 13
 validateBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
 validateBtn.BackgroundColor3 = Color3.fromRGB(255, 122, 77)
 validateBtn.Parent = content
@@ -152,11 +158,11 @@ validateCorner.Parent = validateBtn
 
 local userGenerateUrl = GENERATE_URL .. player.Name
 local copyUrlBtn = Instance.new("TextButton")
-copyUrlBtn.Size = UDim2.new(1, 0, 0, 35)
-copyUrlBtn.Position = UDim2.new(0, 0, 0, 200)
+copyUrlBtn.Size = UDim2.new(1, 0, 0, 30)
+copyUrlBtn.Position = UDim2.new(0, 0, 0, 170)
 copyUrlBtn.Text = "Copy Website URL"
 copyUrlBtn.Font = Enum.Font.Gotham
-copyUrlBtn.TextSize = 13
+copyUrlBtn.TextSize = 12
 copyUrlBtn.TextColor3 = Color3.fromRGB(203, 213, 225)
 copyUrlBtn.BackgroundColor3 = Color3.fromRGB(51, 65, 85)
 copyUrlBtn.Parent = content
@@ -202,13 +208,19 @@ UserInputService.InputChanged:Connect(function(input)
 end)
 
 local function animateButton(button)
+	local originalSize = button.Size
 	local tweenInfo = TweenInfo.new(0.1, Enum.EasingStyle.Quad, Enum.EasingDirection.Out)
-	local tween = TweenService:Create(button, tweenInfo, {Size = UDim2.new(0.98, 0, 0.95, 0)})
+	
+	local tween = TweenService:Create(button, tweenInfo, {
+		Size = UDim2.new(originalSize.X.Scale * 0.98, originalSize.X.Offset * 0.98, originalSize.Y.Scale * 0.95, originalSize.Y.Offset * 0.95)
+	})
 	tween:Play()
 	
 	task.wait(0.1)
 	
-	local tween2 = TweenService:Create(button, tweenInfo, {Size = UDim2.new(1, 0, 1, 0)})
+	local tween2 = TweenService:Create(button, tweenInfo, {
+		Size = originalSize
+	})
 	tween2:Play()
 end
 
@@ -269,14 +281,14 @@ local function checkUserVerified()
 		return false
 	end
 	
-	setStatus("Checking if user is verified...", Color3.fromRGB(96, 165, 250))
+	setStatus("Checking user status...", Color3.fromRGB(96, 165, 250))
 	
 	local success, response = pcall(function()
 		return HttpService:GetAsync(CHECK_USER_URL .. "?username=" .. player.Name)
 	end)
 	
 	if not success then
-		setStatus("Network error checking user status", Color3.fromRGB(239, 68, 68))
+		setStatus("Network error", Color3.fromRGB(239, 68, 68))
 		return false
 	end
 	
@@ -290,7 +302,7 @@ local function checkUserVerified()
 	end
 	
 	if decoded and decoded.verified then
-		setStatus("User already verified! Loading script...", Color3.fromRGB(16, 185, 129))
+		setStatus("User verified! Loading...", Color3.fromRGB(16, 185, 129))
 		
 		local success2, scriptContent = pcall(function()
 			return HttpService:GetAsync(REMOTE_SCRIPT_URL)
@@ -299,18 +311,18 @@ local function checkUserVerified()
 		if success2 then
 			local loadSuccess, loadError = safeLoadAndRun(scriptContent)
 			if loadSuccess then
-				setStatus("Script loaded successfully! ✅", Color3.fromRGB(16, 185, 129))
+				setStatus("Script loaded! ✅", Color3.fromRGB(16, 185, 129))
 				task.wait(1)
 				destroyGui()
 				return true
 			else
-				setStatus("Load error: " .. shorten(tostring(loadError), 60), Color3.fromRGB(239, 68, 68))
+				setStatus("Load error", Color3.fromRGB(239, 68, 68))
 			end
 		else
-			setStatus("Failed to download script", Color3.fromRGB(239, 68, 68))
+			setStatus("Failed to download", Color3.fromRGB(239, 68, 68))
 		end
 	else
-		setStatus("Enter your key to verify and load script", Color3.fromRGB(203, 213, 225))
+		setStatus("Enter key to verify", Color3.fromRGB(203, 213, 225))
 	end
 	
 	return false
@@ -325,11 +337,9 @@ closeBtn.MouseButton1Click:Connect(function()
 end)
 
 copyUrlBtn.MouseButton1Click:Connect(function()
-	animateButton(copyUrlBtn)
-	
 	local success, error = trySetClipboard(userGenerateUrl)
 	if success then
-		setStatus("Website URL copied to clipboard! ✅", Color3.fromRGB(16, 185, 129))
+		setStatus("URL copied! ✅", Color3.fromRGB(16, 185, 129))
 	else
 		keyBox.Text = userGenerateUrl
 		pcall(function()
@@ -337,26 +347,24 @@ copyUrlBtn.MouseButton1Click:Connect(function()
 			keyBox.SelectionStart = 1
 			keyBox.CursorPosition = #userGenerateUrl + 1
 		end)
-		setStatus("URL filled in box - copy manually", Color3.fromRGB(245, 158, 11))
+		setStatus("URL in box - copy manually", Color3.fromRGB(245, 158, 11))
 	end
 end)
 
 validateBtn.MouseButton1Click:Connect(function()
-	animateButton(validateBtn)
-	
 	local key = keyBox.Text:gsub("^%s*(.-)%s*$", "%1")
 	if key == "" then
-		setStatus("Please enter a key first", Color3.fromRGB(239, 68, 68))
+		setStatus("Enter key first", Color3.fromRGB(239, 68, 68))
 		return
 	end
 	
 	task.spawn(function()
 		if not HttpService.HttpEnabled then
-			setStatus("HttpService disabled in Game Settings", Color3.fromRGB(239, 68, 68))
+			setStatus("HttpService disabled", Color3.fromRGB(239, 68, 68))
 			return
 		end
 		
-		setStatus("Validating key...", Color3.fromRGB(96, 165, 250))
+		setStatus("Validating...", Color3.fromRGB(96, 165, 250))
 		
 		local success, response = pcall(function()
 			return HttpService:PostAsync(VALIDATE_URL, HttpService:JSONEncode({
@@ -366,7 +374,7 @@ validateBtn.MouseButton1Click:Connect(function()
 		end)
 		
 		if not success then
-			setStatus("Network error: " .. shorten(tostring(response), 60), Color3.fromRGB(239, 68, 68))
+			setStatus("Network error", Color3.fromRGB(239, 68, 68))
 			return
 		end
 		
@@ -380,28 +388,28 @@ validateBtn.MouseButton1Click:Connect(function()
 		
 		if not decoded or not decoded.valid then
 			local reason = (decoded and decoded.reason) and tostring(decoded.reason) or "Invalid key"
-			setStatus("Key invalid: " .. reason, Color3.fromRGB(239, 68, 68))
+			setStatus("Invalid: " .. reason, Color3.fromRGB(239, 68, 68))
 			return
 		end
 		
-		setStatus("Key valid! Downloading script...", Color3.fromRGB(16, 185, 129))
+		setStatus("Valid! Downloading...", Color3.fromRGB(16, 185, 129))
 		
 		local success2, scriptContent = pcall(function()
 			return HttpService:GetAsync(REMOTE_SCRIPT_URL)
 		end)
 		
 		if not success2 then
-			setStatus("Failed to download script: " .. shorten(tostring(scriptContent), 60), Color3.fromRGB(239, 68, 68))
+			setStatus("Download failed", Color3.fromRGB(239, 68, 68))
 			return
 		end
 		
 		local loadSuccess, loadError = safeLoadAndRun(scriptContent)
 		if loadSuccess then
-			setStatus("Script loaded successfully! ✅", Color3.fromRGB(16, 185, 129))
+			setStatus("Loaded! ✅", Color3.fromRGB(16, 185, 129))
 			task.wait(1)
 			destroyGui()
 		else
-			setStatus("Load error: " .. shorten(tostring(loadError), 60), Color3.fromRGB(239, 68, 68))
+			setStatus("Load error", Color3.fromRGB(239, 68, 68))
 		end
 	end)
 end)
@@ -418,6 +426,6 @@ UserInputService.InputBegan:Connect(function(input, processed)
 	end
 end)
 
-setStatus("Press F9 to toggle this GUI. Get keys from website.", Color3.fromRGB(203, 213, 225))
+setStatus("Press F9 to toggle. Get keys from website.", Color3.fromRGB(203, 213, 225))
 
 print("MooVerify GUI loaded! Press F9 to open/close.")
